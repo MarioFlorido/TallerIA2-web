@@ -306,6 +306,12 @@ function render(phases,specialSections){
     </div>`;
   });
 
+  const meta=document.getElementById('hero-meta');
+  if(meta){
+    const n=phases.reduce((t,p)=>t+p.acts.length,0);
+    meta.textContent=`${phases.length} fases y ${n} actividades`;
+  }
+
   document.getElementById("content").innerHTML=html;
   document.getElementById("bottom-content").innerHTML=specialHtml;
   initPhaseReveal();
