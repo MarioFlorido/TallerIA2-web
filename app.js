@@ -154,9 +154,35 @@ function parse(text){
 
 function togglePrompt(btn){
   const open=btn.classList.toggle('open');
-  btn.nextElementSibling.classList.toggle('open',open);
+  btn.closest('.panel-section').querySelector('.prompt-code').classList.toggle('open',open);
   btn.setAttribute('aria-expanded',open);
-  btn.querySelector('.prompt-text').textContent=open?'Ocultar Prompt':'Ver Prompt';
+  btn.querySelector('.prompt-text').textContent=open?'Ocultar prompt':'Ver prompt';
+}
+
+// Copia el prompt completo (esté desplegado o no) y lo confirma en el propio botón
+async function copyPrompt(btn){
+  const text=btn.closest('.panel-section').querySelector('.prompt-code pre').textContent.trim();
+  const label=btn.querySelector('.copy-text');
+  let ok=false;
+  try{
+    await navigator.clipboard.writeText(text);
+    ok=true;
+  }catch(e){
+    // Respaldo para navegadores o contextos sin API de portapapeles
+    const ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    btn.after(ta);
+    ta.select();
+    try{ok=document.execCommand('copy')}catch(e2){}
+    ta.remove();
+    btn.focus();
+  }
+  label.textContent=ok?'Copiado':'No se ha podido copiar';
+  btn.classList.toggle('copied',ok);
+  clearTimeout(btn._t);
+  btn._t=setTimeout(()=>{label.textContent='Copiar prompt';btn.classList.remove('copied')},2000);
 }
 
 function openPanel(a,trigger){
@@ -175,12 +201,17 @@ function openPanel(a,trigger){
         sectionsHtml+=`
         <div class="panel-section">
           <h4>${esc(s.title)}</h4>
-          <button type="button" class="prompt-toggle-btn" data-action="toggle-prompt" aria-expanded="false">
-            <span class="arrow" aria-hidden="true">▸</span>
-            <span class="prompt-text">Ver Prompt</span>
-          </button>
+          <div class="prompt-actions">
+            <button type="button" class="prompt-copy-btn" data-action="copy-prompt">
+              <span class="copy-text" aria-live="polite">Copiar prompt</span>
+            </button>
+            <button type="button" class="prompt-toggle-btn" data-action="toggle-prompt" aria-expanded="false">
+              <span class="arrow" aria-hidden="true">▸</span>
+              <span class="prompt-text">Ver prompt</span>
+            </button>
+          </div>
           <div class="prompt-code">
-            <pre>${esc(promptContent)}</pre>
+            <div class="prompt-inner"><pre>${esc(promptContent)}</pre></div>
           </div>
         </div>`;
       }else{
@@ -356,6 +387,9 @@ document.addEventListener('click',e=>{
       break;
     case 'toggle-prompt':
       togglePrompt(el);
+      break;
+    case 'copy-prompt':
+      copyPrompt(el);
       break;
     case 'toggle-special':
       toggleSpecial(Number(el.dataset.index));
