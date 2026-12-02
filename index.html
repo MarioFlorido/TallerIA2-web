@@ -622,32 +622,80 @@ body{
   transform:rotate(90deg);
 }
 
+/* Copiar (acción principal, relleno) y ver/ocultar (secundaria, con borde) */
+.prompt-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+
+.prompt-copy-btn{
+  display:inline-flex;
+  align-items:center;
+  background:var(--accent);
+  color:#ffffff;
+  border:1.5px solid var(--accent);
+  border-radius:5px;
+  padding:7px 14px;
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  min-width:11.5em;             /* el ancho no salta al cambiar a «Copiado» */
+  justify-content:center;
+  transition:background-color .2s, border-color .2s;
+}
+
+.prompt-copy-btn:hover{
+  background:#9A3412;
+  border-color:#9A3412;
+}
+
+.prompt-copy-btn.copied{
+  background:#15803d;
+  border-color:#15803d;
+}
+
 /* Despliegue sin altura máxima fija: la fila pasa de 0fr a 1fr,
-   así que el prompt nunca se corta, mida lo que mida */
+   así que el prompt nunca se corta, mida lo que mida.
+   Las reglas van sobre el hijo directo, sea cual sea (envoltorio o <pre>),
+   para que cerrado no asome nada. */
 .prompt-code{
   display:grid;
   grid-template-rows:0fr;
-  transition:grid-template-rows .4s ease;
+  margin-top:0;
+  transition:grid-template-rows .4s ease, margin-top .4s ease;
 }
 
 .prompt-code.open{
   grid-template-rows:1fr;
+  margin-top:14px;
 }
 
-.prompt-inner{
+.prompt-code > *{
   min-height:0;
   overflow:hidden;
   visibility:hidden;
   transition:visibility 0s linear .4s;
 }
 
-.prompt-code.open .prompt-inner{
+.prompt-code.open > *{
   visibility:visible;
   transition:visibility 0s;
 }
 
 .prompt-code pre{
-  margin:14px 0 0;
+  margin:0;
+  transition:padding .4s ease;
+}
+
+/* Si el <pre> es hijo directo (app.js anterior), su relleno también se pliega */
+.prompt-code:not(.open) > pre{
+  padding-top:0;
+  padding-bottom:0;
 }
 
 .close{
@@ -825,7 +873,7 @@ body{
       <h1>Taller<br>de IA<br>avanzado</h1>
     </div>
     <figure class="hero-figure" aria-hidden="true">
-      <img src="img/cerebro-hilos.png" alt="" width="1373" height="1146">
+      <img src="img/cerebro-hilos.jpg" alt="" width="1373" height="1146">
     </figure>
   </div>
 </header>
