@@ -474,27 +474,30 @@ body{
 }
 
 /* --- Panel lateral --- */
+/* Velo oscuro sencillo, sin desenfoque */
 .overlay{
   position:fixed;
   inset:0;
-  backdrop-filter:blur(10px);
-  background:rgba(0,0,0,0.5);
+  background:rgba(15,23,42,0.45);
   display:none;
   z-index:100;
 }
 
 .overlay.open{display:block}
 
+/* Cerrado queda oculto también para el teclado y los lectores de pantalla:
+   la visibilidad cambia al terminar el deslizamiento */
 .panel{
   position:fixed;
   right:0;
   top:0;
-  width:50%;
+  width:clamp(560px, 50%, 780px);
   height:100vh;
   background:var(--panel);
   color:#111;
   transform:translateX(100%);
-  transition:.35s;
+  visibility:hidden;
+  transition:transform .35s ease, visibility 0s linear .35s;
   padding:50px;
   padding-bottom:120px;
   overflow-y:auto;
@@ -502,7 +505,17 @@ body{
   z-index:101;
 }
 
-.panel.open{transform:translateX(0)}
+.panel.open{
+  transform:translateX(0);
+  visibility:visible;
+  transition:transform .35s ease, visibility 0s;
+}
+
+/* Líneas de lectura cómoda aunque el panel sea ancho */
+.panel h2,
+.panel-section{
+  max-width:680px;
+}
 
 .panel h2{
   font-family:'Playfair Display', serif;
@@ -524,19 +537,52 @@ body{
   margin-bottom:10px;
 }
 
+/* Subapartados (##### y ###### del Markdown): por debajo del h4,
+   pero nunca más pequeños que el texto */
+.panel-section h5{
+  font-size:1rem;
+  font-weight:700;
+  color:var(--text);
+  margin:22px 0 6px;
+}
+
+.panel-section h6{
+  font-size:1rem;
+  font-weight:700;
+  color:#334155;
+  margin:20px 0 6px;
+}
+
+.panel-section h4 + h5,
+.panel-section h5 + h6{
+  margin-top:8px;
+}
+
 .panel-section p{
   line-height:1.7;
   color:#333;
 }
 
+.panel-section ul,
+.panel-section ol{
+  padding-left:1.3em;
+  color:#333;
+}
+
+.panel-section li{
+  line-height:1.6;
+  margin-bottom:8px;
+}
+
+/* El prompt es texto para copiar, no código: fondo claro y letra monoespaciada */
 .panel-section pre{
-  background:#020617;
-  color:#f9fafb;
-  padding:18px;
-  border-radius:10px;
+  background:#f4f1ee;
+  color:var(--text);
+  padding:18px 20px;
+  border-radius:4px;
   font-family:'JetBrains Mono', monospace;
   font-size:.85rem;
-  line-height:1.6;
+  line-height:1.65;
   white-space: pre-wrap;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -544,48 +590,64 @@ body{
 }
 
 /* --- PROMPT COLAPSABLE --- */
+/* Mismo lenguaje que el botón «Explorar» de las tarjetas, en versión con borde */
 .prompt-toggle-btn{
-  width:100%;
-  background:var(--muted);
-  color:white;
-  border:none;
-  padding:12px 18px;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:600;
-  font-size:.95rem;
-  display:flex;
+  display:inline-flex;
   align-items:center;
   gap:10px;
-  transition:.2s;
+  background:none;
+  color:var(--accent);
+  border:1.5px solid var(--accent);
+  border-radius:5px;
+  padding:7px 14px;
+  cursor:pointer;
   font-family:'Inter',sans-serif;
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  transition:background-color .2s;
 }
 
 .prompt-toggle-btn:hover{
-  opacity:.9;
+  background:rgba(var(--accent-rgb),0.08);
 }
 
 .prompt-toggle-btn .arrow{
   transition:transform .3s;
-  font-size:1.1rem;
+  font-size:.9rem;
 }
 
 .prompt-toggle-btn.open .arrow{
   transform:rotate(90deg);
 }
 
+/* Despliegue sin altura máxima fija: la fila pasa de 0fr a 1fr,
+   así que el prompt nunca se corta, mida lo que mida */
 .prompt-code{
-  max-height:0;
-  overflow:hidden;
-  transition:max-height .4s ease;
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .4s ease;
 }
 
 .prompt-code.open{
-  max-height:3000px;
+  grid-template-rows:1fr;
+}
+
+.prompt-inner{
+  min-height:0;
+  overflow:hidden;
+  visibility:hidden;
+  transition:visibility 0s linear .4s;
+}
+
+.prompt-code.open .prompt-inner{
+  visibility:visible;
+  transition:visibility 0s;
 }
 
 .prompt-code pre{
-  margin-top:12px;
+  margin:14px 0 0;
 }
 
 .close{
