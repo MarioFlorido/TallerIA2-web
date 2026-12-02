@@ -19,7 +19,6 @@
   --muted:#64748b;           /* texto secundario */
   --accent:#C2410C;          /* acento principal (naranja quemado, contraste 5.2:1 con blanco) */
   --accent-rgb:194,65,12;    /* mismo color en RGB, para derivados con transparencia */
-  --accent-soft:#FDBA8C;     /* versión clara: ilustración sobre fondo de acento */
   --border:rgba(0,0,0,0.08); /* bordes suaves */
 }
 
@@ -128,23 +127,42 @@ body{
   }
 }
 
-/* --- HERO: ancho completo con bloque púrpura --- */
+/* --- HERO: fondo blanco, cabecera tipo publicación e imagen lateral a sangre --- */
 .hero{
+  position:relative;
   width:100%;
-  background:var(--accent);
-  color:white;
-  padding:90px 40px;
-  animation:fadeUp .6s ease;
+  background:#ffffff;
+  color:var(--text);
+  padding:28px 40px 0;
   box-sizing:border-box;
+  overflow:hidden;              /* recorta la imagen que sale por la derecha */
+  border-bottom:1px solid var(--border);
+  animation:fadeUp .6s ease;
 }
 
 .hero-inner{
   max-width:1100px;
   margin:0 auto;
   display:grid;
-  grid-template-columns:1.6fr 1fr;
-  gap:40px;
-  align-items:center;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  column-gap:40px;
+}
+
+/* Línea superior: institución y curso, sin cápsula */
+.hero-masthead{
+  grid-column:1 / -1;
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--text);
+  font-size:.9rem;
+  color:var(--text);
+}
+
+.hero-content{
+  align-self:end;               /* el texto se asienta abajo, no centrado */
+  padding:72px 0 72px;
 }
 
 .hero-content h1{
@@ -153,72 +171,56 @@ body{
   font-weight:900;
   letter-spacing:-2.5px;
   line-height:0.95;
-  color:white;
-  margin:22px 0 0;
+  color:var(--text);
+  margin:0;
 }
 
-.hero-content p{
-  margin-top:22px;
-  font-size:1.2rem;
-  color:rgba(255,255,255,0.88);
-  max-width:none;
-  line-height:1.5;
-  font-family:'Inter',sans-serif;
-}
-
-.hero-content p strong{
-  color:white;
-  font-weight:700;
-}
-
-.hero-badge{
-  display:inline-block;
-  font-size:.72rem;
-  font-weight:700;
-  letter-spacing:2.5px;
-  text-transform:uppercase;
-  color:white;
-  background:rgba(255,255,255,0.18);
-  padding:8px 16px;
-  border-radius:999px;
+.hero-lead{
+  margin:28px 0 0;
+  font-size:1.25rem;
+  line-height:1.45;
+  color:var(--text);
+  max-width:36ch;
 }
 
 .hero-meta{
-  display:flex;
-  gap:14px;
-  margin-top:32px;
-  font-size:.9rem;
-  color:rgba(255,255,255,0.8);
-  flex-wrap:wrap;
-  letter-spacing:.5px;
+  margin:10px 0 0;
+  font-size:.95rem;
+  color:#475569;
 }
 
-.hero-illustration{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
+/* La foto tiene fondo blanco: se funde con el hero sin marco.
+   Se extiende hasta el borde derecho de la ventana y se corta ahí. */
+.hero-figure{
+  margin:32px calc(min(0px, (1100px - 100vw) / 2)) 32px 0;
+  align-self:center;
+  min-width:0;
 }
 
-.hero-illustration .brain{
-  width:100%;
-  max-width:380px;
-  aspect-ratio:707/590;
-  background-color:var(--accent-soft);
-  -webkit-mask:url('img/cerebro.png') center/contain no-repeat;
-  mask:url('img/cerebro.png') center/contain no-repeat;
+.hero-figure img{
+  display:block;
+  width:112%;
+  height:auto;
+  mix-blend-mode:multiply;      /* por si queda algún píxel no blanco en el fondo */
 }
 
 @media(max-width:768px){
   .hero{
-    padding:60px 28px;
+    padding:20px 28px 0;
   }
   .hero-inner{
     grid-template-columns:1fr;
-    gap:10px;
   }
-  .hero-illustration{
-    max-height:200px;
+  .hero-content{
+    padding:48px 0 8px;
+  }
+  .hero-figure{
+    margin:0 -28px 0 0;
+  }
+  .hero-figure img{
+    width:100%;
+    max-width:460px;
+    margin-left:auto;
   }
   .phase-block{
     padding:48px 28px;
@@ -296,16 +298,15 @@ body{
   }
 }
 
-/* --- TARJETA (estilo editorial) --- */
+/* --- ACTIVIDAD (columnas continuas sobre el fondo de la fase, sin caja) --- */
 .card{
   color:var(--text);
-  background:#ffffff;
+  background:none;
   box-sizing:border-box;
-  padding:0 28px 28px;
+  padding:0;
   border:none;
-  border-radius:6px;
+  border-radius:0;
   box-shadow:none;
-  overflow:hidden;
   position:relative;
   display:flex;
   flex-direction:column;
@@ -314,12 +315,18 @@ body{
 }
 
 .card img{
-  /* Ocupa todo el ancho de la tarjeta sobresaliendo del padding lateral */
-  width:calc(100% + 56px);
-  margin:0 -28px 24px;
+  display:block;
+  width:100%;
+  margin:0 0 22px;
   height:220px;
   object-fit:cover;
   transition:filter .4s ease;
+}
+
+/* Sin la caja blanca, el gris medio no llega a 4.5:1 sobre el gris
+   de la fase 2 ni sobre el tinte de la fase 4: se oscurece solo aquí */
+.phase-block{
+  --muted:#475569;
 }
 
 .tag{
@@ -333,11 +340,6 @@ body{
   text-transform:uppercase;
   margin:0 0 12px;
   border-radius:0;
-}
-
-/* Si la tarjeta empieza directamente con .tag (sin imagen), añadir aire arriba */
-.card > .tag:first-child{
-  margin-top:28px;
 }
 
 .card h3{
@@ -741,25 +743,22 @@ body{
 
 <body>
 
-<section class="hero">
+<header class="hero">
   <div class="hero-inner">
+    <div class="hero-masthead">
+      <span>Universidad de Alicante</span>
+      <span>Curso 2026-27</span>
+    </div>
     <div class="hero-content">
-      <span class="hero-badge">Universidad de Alicante · 2026-27</span>
       <h1>Taller avanzado<br>de IA</h1>
-      <p><strong>Aprendizaje activo</strong> con inteligencia artificial</p>
-      <div class="hero-meta">
-        <span>Metodología</span>
-        <span>·</span>
-        <span>Pensamiento crítico</span>
-        <span>·</span>
-        <span>IA aplicada</span>
-      </div>
+      <p class="hero-lead">Aprendizaje activo con inteligencia artificial</p>
+      <p class="hero-meta" id="hero-meta">4 fases y 10 actividades</p>
     </div>
-    <div class="hero-illustration" aria-hidden="true">
-      <div class="brain"></div>
-    </div>
+    <figure class="hero-figure" aria-hidden="true">
+      <img src="img/cerebro-hilos.jpg" alt="" width="1373" height="1146">
+    </figure>
   </div>
-</section>
+</header>
 
 <main id="content"></main>
 
