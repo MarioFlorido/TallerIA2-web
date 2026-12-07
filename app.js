@@ -264,7 +264,9 @@ function toggleDone(id){
 function toggleSpecial(i){
   const sec=document.getElementById('special-'+i);
   const open=sec.classList.toggle('open');
-  sec.querySelector('.special-toggle').setAttribute('aria-expanded',open);
+  const btn=sec.querySelector('.special-toggle');
+  btn.setAttribute('aria-expanded',open);
+  btn.querySelector('.special-text').textContent=open?'Ocultar':'Leer la guía';
 }
 
 /* --- Render --- */
@@ -328,13 +330,18 @@ function render(phases,specialSections){
 
   let specialHtml='';
   specialSections.forEach((spec,i)=>{
-    specialHtml+=`<div class="special-section" id="special-${i}">
-      <button type="button" class="special-toggle" data-action="toggle-special" data-index="${i}" aria-expanded="false">
-        ${esc(spec.title)}
-        <span class="chevron" aria-hidden="true">▼</span>
-      </button>
-      <div class="special-body">${md(spec.content)}</div>
-    </div>`;
+    specialHtml+=`<section class="special-section" id="special-${i}" aria-labelledby="special-title-${i}">
+      <div class="special-head">
+        <h2 class="special-title" id="special-title-${i}">${esc(spec.title)}</h2>
+        <button type="button" class="special-toggle" data-action="toggle-special" data-index="${i}" aria-expanded="false" aria-controls="special-body-${i}">
+          <span class="arrow" aria-hidden="true">▸</span>
+          <span class="special-text">Leer la guía</span>
+        </button>
+      </div>
+      <div class="special-body" id="special-body-${i}">
+        <div class="special-inner">${md(spec.content)}</div>
+      </div>
+    </section>`;
   });
 
   const meta=document.getElementById('hero-meta');
