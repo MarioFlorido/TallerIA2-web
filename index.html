@@ -589,9 +589,10 @@ body{
   overflow-x:hidden;
 }
 
-/* --- PROMPT COLAPSABLE --- */
+/* --- PROMPT COLAPSABLE (y botón de la guía de uso) --- */
 /* Mismo lenguaje que el botón «Explorar» de las tarjetas, en versión con borde */
-.prompt-toggle-btn{
+.prompt-toggle-btn,
+.special-toggle{
   display:inline-flex;
   align-items:center;
   gap:10px;
@@ -609,16 +610,19 @@ body{
   transition:background-color .2s;
 }
 
-.prompt-toggle-btn:hover{
+.prompt-toggle-btn:hover,
+.special-toggle:hover{
   background:rgba(var(--accent-rgb),0.08);
 }
 
-.prompt-toggle-btn .arrow{
+.prompt-toggle-btn .arrow,
+.special-toggle .arrow{
   transition:transform .3s;
   font-size:.9rem;
 }
 
-.prompt-toggle-btn.open .arrow{
+.prompt-toggle-btn.open .arrow,
+.special-section.open .special-toggle .arrow{
   transform:rotate(90deg);
 }
 
@@ -720,64 +724,60 @@ body{
   background:rgba(0,0,0,.1);
 }
 
-/* --- SECCIÓN ESPECIAL (ÉTICA) DESTACADA --- */
+/* --- GUÍA DE USO (sección opcional, plegada) --- */
+/* Sin caja: línea fina arriba, título en Playfair y botón como «Ver prompt» */
 .special-section{
   margin-top:80px;
-  border-radius:16px;
-  border:1px solid var(--border);
-  max-width:100%;
-  overflow:hidden;
-  background:rgba(100,100,100,0.05);
+  padding-top:40px;
+  border-top:1px solid rgba(15,23,42,.15);
 }
 
-.special-toggle{
-  width:100%;
-  text-align:left;
+.special-head{
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
-  justify-content:space-between;
-  padding:24px 28px;
-  background:rgba(100,100,100,0.08);
-  border:none;
-  color:var(--muted);
+  gap:12px 24px;
+}
+
+.special-title{
   font-family:'Playfair Display', serif;
-  font-size:1.7rem;
-  font-weight:700;
+  font-size:1.9rem;
+  font-weight:800;
   letter-spacing:-.3px;
-  cursor:pointer;
-  transition:.2s;
+  line-height:1.1;
+  color:var(--text);
+  margin:0;
 }
 
-.special-toggle:hover{
-  background:rgba(100,100,100,0.15);
-}
-
-.special-toggle .chevron{
-  transition:transform .3s;
-  font-size:1.4rem;
-  color:var(--accent);
-}
-
-.special-section.open .chevron{
-  transform:rotate(180deg);
-}
-
+/* Despliegue sin altura máxima fija, igual que el prompt del panel */
 .special-body{
-  max-height:0;
-  overflow:hidden;
-  transition:max-height .4s ease;
-  padding:0 28px;
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .4s ease;
 }
 
 .special-section.open .special-body{
-  max-height:2000px;
-  padding:0 28px 28px;
+  grid-template-rows:1fr;
+}
+
+.special-inner{
+  min-height:0;
+  overflow:hidden;
+  visibility:hidden;
+  transition:visibility 0s linear .4s;
+}
+
+.special-section.open .special-inner{
+  visibility:visible;
+  transition:visibility 0s;
 }
 
 .special-body h2{
-  color:var(--accent);
-  font-size:1.4rem;
-  margin-top:24px;
+  font-family:'Playfair Display', serif;
+  color:var(--text);
+  font-size:1.45rem;
+  font-weight:700;
+  margin:32px 0 10px;
 }
 
 .special-body h3{
@@ -786,49 +786,45 @@ body{
   margin-top:20px;
 }
 
+.special-body p,
 .special-body ul{
-  color:var(--muted);
-  line-height:1.8;
+  color:#475569;
+  max-width:760px;
 }
 
 .special-body p{
-  color:var(--muted);
-  line-height:1.5;
+  line-height:1.6;
 }
 
-/* --- ESTILOS PARA TABLAS --- */
+.special-body ul{
+  line-height:1.8;
+}
+
+/* --- TABLAS: líneas finas, sin fondos ni resaltados --- */
 .special-body table{
-  width:80%;
+  width:100%;
   border-collapse:collapse;
-  margin:24px auto;
-  background:rgba(0,0,0,0.05);
-  border-radius:8px;
-  overflow:hidden;
+  margin:24px 0 8px;
 }
 
 .special-body table th{
-  background:rgba(var(--accent-rgb),0.1);
-  color:var(--accent);
+  color:var(--text);
   font-weight:700;
+  font-size:.95rem;
   text-align:left;
-  padding:16px 20px;
-  font-size:1.05rem;
-  border-bottom:2px solid var(--accent);
+  padding:0 24px 10px 0;
+  border-bottom:1px solid var(--text);
 }
 
 .special-body table td{
-  padding:8px 20px;
-  color:var(--muted);
-  line-height:1.3;
-  border-bottom:1px solid rgba(255,255,255,0.05);
+  padding:11px 24px 11px 0;
+  color:#475569;
+  line-height:1.4;
+  border-bottom:1px solid rgba(15,23,42,.12);
 }
 
 .special-body table tr:last-child td{
   border-bottom:none;
-}
-
-.special-body table tr:hover{
-  background:rgba(var(--accent-rgb),0.05);
 }
 
 /* --- FOOTER --- */
